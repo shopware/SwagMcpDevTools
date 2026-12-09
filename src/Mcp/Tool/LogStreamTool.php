@@ -3,6 +3,7 @@
 namespace Swag\McpDevTools\Mcp\Tool;
 
 use Mcp\Capability\Attribute\McpTool;
+use Mcp\Schema\ToolAnnotations;
 use Shopware\Core\Framework\Mcp\Attribute\McpToolGroup;
 use Shopware\Core\Framework\Mcp\Result\McpToolResult;
 use Shopware\Core\Framework\Mcp\Tool\McpToolResponse;
@@ -11,6 +12,7 @@ use Shopware\Core\Framework\Mcp\Tool\McpToolResponse;
     name: 'swag-dev-tools-log-stream',
     title: 'Log Stream',
     description: 'DEMO ONLY: read recent entries from the synthetic demo log shipped inside this bundle (Monolog line format). It does NOT read the server\'s real var/log files; that was removed on purpose, because real logs can contain credentials and customer data. Filter by minimum level (DEBUG/INFO/NOTICE/WARNING/ERROR/CRITICAL/ALERT/EMERGENCY) and ISO-8601 since timestamp. Use this to demonstrate log triage over MCP. DO NOT use this for the log_entry database table; query that with shopware-entity-search on entity "log_entry" instead.',
+    annotations: new ToolAnnotations(readOnlyHint: true, openWorldHint: false),
 )]
 #[McpToolGroup('dev-logs')]
 class LogStreamTool extends McpToolResponse

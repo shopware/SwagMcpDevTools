@@ -3,6 +3,7 @@
 namespace Swag\McpDevTools\Mcp\Tool;
 
 use Mcp\Capability\Attribute\McpTool;
+use Mcp\Schema\ToolAnnotations;
 use Shopware\Core\Framework\Mcp\Attribute\McpToolGroup;
 use Shopware\Core\Framework\Mcp\Result\McpToolResult;
 use Shopware\Core\Framework\Mcp\Tool\McpToolResponse;
@@ -11,6 +12,7 @@ use Shopware\Core\Framework\Mcp\Tool\McpToolResponse;
     name: 'swag-dev-tools-log-search',
     title: 'Log Search',
     description: 'DEMO ONLY: search the synthetic demo log shipped inside this bundle (Monolog line format) for entries matching a substring. It does NOT read the server\'s real var/log files; that was removed on purpose, because real logs can contain credentials and customer data. Optionally narrow by minimum level (DEBUG/INFO/NOTICE/WARNING/ERROR/CRITICAL/ALERT/EMERGENCY). Scans from the most recent entries backwards. Use this to demonstrate pivoting from an error to its context, e.g. "find the stack trace for LineItemNotFoundException" or "which lines mention correlation id demo-correlation-abc-123?". DO NOT use this for the log_entry database table; query that with shopware-entity-search on entity "log_entry" plus a ContainsFilter on the message field instead.',
+    annotations: new ToolAnnotations(readOnlyHint: true, openWorldHint: false),
 )]
 #[McpToolGroup('dev-logs')]
 class LogSearchTool extends McpToolResponse

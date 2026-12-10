@@ -31,7 +31,7 @@ use Swag\McpDevTools\Mcp\Prompt\Scaffold\AbstractScaffoldPrompt;
     description: 'Generate Shopware extension code the right way. Call with no arguments to list every available scaffold (plugin, theme, app, storefront/admin/store-api endpoints, custom entity, migration, subscriber, admin module, cms element, plugin config, scheduled task, message handler, console command, rule, flow action, and extend-plugin) plus the argument names each accepts. Then call again with type=<type> and options (a JSON object keyed by those argument names, e.g. {"target":"SwagFoo","aclPrivileges":"product:read"}) to get opinionated, convention-correct instructions to follow. Resolve the target extension first with swag-dev-tools-list-extensions; the server returns instructions only and never writes files.',
     annotations: new ToolAnnotations(readOnlyHint: true, openWorldHint: false),
 )]
-#[McpToolGroup('dev-scaffold')]
+#[McpToolGroup('dev-scaffold', description: 'Generate code for Shopware extensions: plugins, themes, apps, Storefront, Administration and Store API endpoints, custom entities, migrations, subscribers and more.')]
 #[McpToolDependsOn('swag-dev-tools-list-extensions')]
 #[McpToolDependsOn('swag-dev-tools-list-skills')]
 #[McpToolDependsOn('swag-dev-tools-load-skill')]

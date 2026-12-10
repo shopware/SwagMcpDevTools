@@ -3,6 +3,7 @@
 namespace Swag\McpDevTools\Mcp\Tool;
 
 use Mcp\Capability\Attribute\McpTool;
+use Mcp\Schema\ToolAnnotations;
 use Shopware\Core\Framework\App\AppCollection;
 use Shopware\Core\Framework\App\AppEntity;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
@@ -19,8 +20,9 @@ use Swag\McpDevTools\Mcp\Tool\Concern\LocatesSkills;
     name: 'swag-dev-tools-list-skills',
     title: 'List Skills',
     description: 'Enumerate which Shopware Agent Skills exist in this project: those shipped under .agents/skills/ plus any shipped by installed extensions. Returns a catalogue with one entry per skill: its name, a one-line description, and its source (core or extension). Use it to see which topics are covered, and to resolve an exact skill name from a topic. These skills are the authoritative source of truth for Shopware coding conventions. Returns an empty list on installs that do not ship the source (e.g. production/composer installs).',
+    annotations: new ToolAnnotations(readOnlyHint: true, openWorldHint: false),
 )]
-#[McpToolGroup('dev-skills')]
+#[McpToolGroup('dev-skills', description: 'List and read the Shopware Agent Skills of this project and its extensions: coding rules and workflows for Shopware development.')]
 class ListSkillsTool extends McpToolResponse
 {
     use LocatesSkills;

@@ -3,6 +3,7 @@
 namespace Swag\McpDevTools\Mcp\Tool;
 
 use Mcp\Capability\Attribute\McpTool;
+use Mcp\Schema\ToolAnnotations;
 use Shopware\Core\Framework\App\AppCollection;
 use Shopware\Core\Framework\App\AppEntity;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
@@ -14,20 +15,18 @@ use Shopware\Core\Framework\Mcp\Result\McpToolResult;
 use Shopware\Core\Framework\Mcp\Tool\McpToolResponse;
 use Shopware\Core\Framework\Plugin\PluginCollection;
 use Shopware\Core\Framework\Plugin\PluginEntity;
-use Swag\McpDevTools\Mcp\Tool\Concern\RequiresPrivileges;
 
 #[McpTool(
     name: 'swag-dev-tools-list-extensions',
     title: 'List Extensions',
     description: 'List installed Shopware extensions (plugins and apps) with their absolute rootPath, PSR-4 namespace, base class, whether they are managed by Composer, and a "writable" flag. Use this FIRST when scaffolding code into an existing extension so you know where files belong and which namespace to use. writable=false means the extension lives in vendor/ (composer-managed) and must NOT be edited in place — extend it from your own custom plugin instead. Composer-installed plugins are included (unlike a plain custom/plugins folder scan).',
+    annotations: new ToolAnnotations(readOnlyHint: true, openWorldHint: false),
 )]
-#[McpToolGroup('dev-extensions')]
+#[McpToolGroup('dev-extensions', description: 'Inspect the installed plugins and apps (paths, namespaces, writable or not) and wait for background operations such as indexing or import and export to finish.')]
 #[McpToolRequires('plugin:read')]
 #[McpToolRequires('app:read')]
 class ListExtensionsTool extends McpToolResponse
 {
-    use RequiresPrivileges;
-
     /**
      * @param EntityRepository<PluginCollection> $pluginRepository
      * @param EntityRepository<AppCollection> $appRepository
